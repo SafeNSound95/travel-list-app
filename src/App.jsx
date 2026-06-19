@@ -25,6 +25,10 @@ const App = () => {
     );
   };
 
+  const reset = () => {
+    if (confirm("Are you sure you want to delete all items?")) setItems([]);
+  };
+
   return (
     <div className="app">
       <Logo />
@@ -33,8 +37,9 @@ const App = () => {
         items={items}
         onDeleteItem={handleDeleteItem}
         onUpdateItem={handleUpdateItem}
+        reset={reset}
       />
-      <Stats />
+      <Stats items={items} />
     </div>
   );
 };

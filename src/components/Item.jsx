@@ -3,7 +3,7 @@ const Item = ({ item, onDeleteItem, onUpdateItem }) => {
     <li>
       <input
         type="checkbox"
-        value={item.packed}
+        checked={item.packed}
         onChange={() => onUpdateItem(item)}
       />
       <span style={item.packed ? { textDecoration: "line-through" } : {}}>
